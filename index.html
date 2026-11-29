@@ -7,9 +7,9 @@
 <meta name="description" content="술 분류, 위스키 입문 편, 위스키 애주가 편. 세 가지 인포그래픽 페이지를 고르는 표지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--page:#0d0d0d;--card:#161616;--line:#2a2a2a;--text:#cfcfcf;--strong:#fff;--muted:#8a8a8a;--amber:#d9a03f}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--page:#f4f2ee;--card:#fff;--line:#e2ddd4;--text:#3d3a35;--strong:#141210;--muted:#7d776d;--amber:#a8691a}}
-:root[data-theme="light"]{--page:#f4f2ee;--card:#fff;--line:#e2ddd4;--text:#3d3a35;--strong:#141210;--muted:#7d776d;--amber:#a8691a}
+:root{--page:#0d0d0d;--card:#161616;--line:#2a2a2a;--text:#cfcfcf;--strong:#fff;--muted:#8a8a8a;--amber:#d9a03f;--thumb:#1f1c18;--ink:#e9e1d2}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--page:#f4f2ee;--card:#fff;--line:#e2ddd4;--text:#3d3a35;--strong:#141210;--muted:#7d776d;--amber:#a8691a;--thumb:#efe7d8;--ink:#2a2420}}
+:root[data-theme="light"]{--page:#f4f2ee;--card:#fff;--line:#e2ddd4;--text:#3d3a35;--strong:#141210;--muted:#7d776d;--amber:#a8691a;--thumb:#efe7d8;--ink:#2a2420}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--text);font:15px/1.7 "Pretendard",system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .wrap{width:min(1280px,100% - 32px);margin:0 auto}
@@ -22,9 +22,17 @@ h1 em{font-style:normal;color:var(--amber)}
 .card{display:flex;flex-direction:column;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--amber),0 14px 32px #0004}
 .card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.thumb{aspect-ratio:16/10;overflow:hidden;background:#111;border-bottom:1px solid var(--line)}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.18);transition:transform .4s ease}
-.card:hover .thumb img{transform:scale(1.24)}
+.thumb{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb svg{display:block;width:100%;height:100%;transition:transform .4s ease}
+.card:hover .thumb svg{transform:scale(1.04)}
+.thumb{--glass:color-mix(in srgb,#cfe6f2 35%,transparent)}
+.t-bg{fill:var(--thumb)}
+.t-shelf{stroke:var(--ink);stroke-width:2;opacity:.35}
+.t-ink{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+path.t-ink:not([fill]){fill:none}
+.t-pill{fill:var(--card);stroke:var(--line)}
+.t-lab{fill:var(--strong);font:700 13px "Pretendard",sans-serif}
+.t-small{fill:#555;font:700 9px ui-monospace,monospace;letter-spacing:.1em}
 .body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
 .step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .step b{font:700 11px ui-monospace,Consolas,monospace;color:var(--amber)}
@@ -48,7 +56,19 @@ footer{padding:20px 0 56px;border-top:1px solid var(--line);font-size:12.5px;col
 <main class="wrap">
   <ul class="cards">
     <li><a class="card" href="https://bakkssi.github.io/alcohol-map/">
-      <div class="thumb"><img src="img/sul.png" alt="술 공방 그림: 원료, 발효통, 증류기, 담금 병, 잔" loading="lazy"></div>
+      <div class="thumb"><svg viewBox="0 0 400 250" role="img" aria-label="양조주, 증류주, 혼성주를 대표하는 잔과 병">
+<rect class="t-bg" width="400" height="250"/><line x1="20" y1="180" x2="380" y2="180" class="t-shelf"/>
+<!-- 양조주: 막걸리 사발 + 와인잔 -->
+<path d="M30 140 h56 q-4 30 -28 32 q-24 -2 -28 -32z" class="t-ink" fill="#efe9dc"/><path d="M33 146 h50" class="t-ink"/><path d="M50 172 h16 v6 h-16z" class="t-ink" fill="var(--glass)"/>
+<path d="M98 100 q0 36 20 40 q20 -4 20 -40z" class="t-ink" fill="var(--glass)"/><path d="M100 118 q2 20 18 22 q16 -2 18 -22z" fill="#8e2236"/><path d="M118 140 v34 M106 178 h24" class="t-ink"/>
+<!-- 증류주: 소주병 + 위스키 잔 -->
+<path d="M160 178 v-58 q0 -10 8 -14 v-18 h12 v18 q8 4 8 14 v58z" class="t-ink" fill="#cfe6d2"/><rect x="160" y="132" width="28" height="26" class="t-ink" fill="#fff"/><rect x="167" y="80" width="14" height="8" class="t-ink" fill="#2f6f3e"/>
+<path d="M200 140 l4 38 h32 l4 -38z" class="t-ink" fill="var(--glass)"/><path d="M202 156 l2 20 h32 l2 -20z" fill="#c9862e"/>
+<!-- 혼성주: 담금주 병 -->
+<path d="M262 178 v-70 q0 -8 8 -8 h52 q8 0 8 8 v70z" class="t-ink" fill="var(--glass)"/><path d="M264 128 h64 v48 h-64z" fill="#d97a4a" opacity=".55"/><rect x="266" y="88" width="60" height="12" rx="3" class="t-ink" fill="#b8742a"/>
+<circle cx="282" cy="150" r="7" fill="#c2423a" class="t-ink"/><circle cx="302" cy="160" r="7" fill="#c2423a" class="t-ink"/><circle cx="314" cy="142" r="6" fill="#e0a930" class="t-ink"/><path d="M290 166 q6 -10 14 -6" class="t-ink" stroke="#6a8f3a"/>
+<rect x="32" y="196" width="104" height="26" rx="13" class="t-pill"/><text x="84" y="214" class="t-lab" text-anchor="middle">양조주</text><rect x="156" y="196" width="90" height="26" rx="13" class="t-pill"/><text x="201" y="214" class="t-lab" text-anchor="middle">증류주</text><rect x="258" y="196" width="76" height="26" rx="13" class="t-pill"/><text x="296" y="214" class="t-lab" text-anchor="middle">혼성주</text>
+</svg></div>
       <div class="body">
         <p class="step"><b>01</b> 술 전체</p>
         <h2>술 분류</h2>
@@ -58,7 +78,14 @@ footer{padding:20px 0 56px;border-top:1px solid var(--line);font-size:12.5px;col
       </div>
     </a></li>
     <li><a class="card" href="https://bakkssi.github.io/whisky/">
-      <div class="thumb"><img src="img/whisky.png" alt="위스키 작업대 그림: 곡물 관, 피트 다이얼, 증류기, 오크통" loading="lazy"></div>
+      <div class="thumb"><svg viewBox="0 0 400 250" role="img" aria-label="위스키 병과 니트, 온더록, 하이볼 잔">
+<rect class="t-bg" width="400" height="250"/><line x1="20" y1="180" x2="380" y2="180" class="t-shelf"/>
+<path d="M46 178 v-80 q0 -12 14 -18 v-30 h16 v30 q14 6 14 18 v80z" class="t-ink" fill="#c9862e"/><rect x="46" y="112" width="44" height="40" class="t-ink" fill="#f1e8d4"/><path d="M54 126 h28 M54 136 h20" class="t-ink"/><rect x="58" y="40" width="20" height="12" class="t-ink" fill="#3a2a1a"/>
+<path d="M138 178 h28 M152 178 v-10" class="t-ink"/><path d="M152 168 q-20 -4 -20 -28 q0 -14 8 -28 h24 q8 14 8 28 q0 24 -20 28z" class="t-ink" fill="var(--glass)"/><path d="M134 146 q2 20 18 22 q16 -2 18 -22z" fill="#c9862e"/>
+<path d="M200 128 v50 h48 v-50z" class="t-ink" fill="var(--glass)"/><path d="M202 146 v30 h44 v-30z" fill="#c9862e" opacity=".9"/><rect x="208" y="136" width="18" height="18" rx="3" class="t-ink" fill="#eaf5ff" opacity=".85"/><rect x="224" y="150" width="16" height="16" rx="3" class="t-ink" fill="#eaf5ff" opacity=".85"/>
+<path d="M280 92 v86 h40 v-86z" class="t-ink" fill="var(--glass)"/><path d="M282 120 v56 h36 v-56z" fill="#e3c06a" opacity=".75"/><circle cx="292" cy="140" r="2" fill="#fff"/><circle cx="306" cy="128" r="2" fill="#fff"/><circle cx="300" cy="156" r="2" fill="#fff"/><path d="M292 98 l10 -30" class="t-ink" stroke="#e8c020" stroke-width="3"/>
+<rect x="122" y="196" width="60" height="26" rx="13" class="t-pill"/><text x="152" y="214" class="t-lab" text-anchor="middle">니트</text><rect x="192" y="196" width="64" height="26" rx="13" class="t-pill"/><text x="224" y="214" class="t-lab" text-anchor="middle">온더록</text><rect x="270" y="196" width="60" height="26" rx="13" class="t-pill"/><text x="300" y="214" class="t-lab" text-anchor="middle">하이볼</text>
+</svg></div>
       <div class="body">
         <p class="step"><b>02</b> 위스키 입문</p>
         <h2>위스키 입문 편</h2>
@@ -68,7 +95,13 @@ footer{padding:20px 0 56px;border-top:1px solid var(--line);font-size:12.5px;col
       </div>
     </a></li>
     <li><a class="card" href="https://bakkssi.github.io/whisky-pro/">
-      <div class="thumb"><img src="img/pro.png" alt="숙성 창고 그림: 2단 오크통 랙과 유리 머리 전시 통" loading="lazy"></div>
+      <div class="thumb"><svg viewBox="0 0 400 250" role="img" aria-label="구리 증류기, 오크통, 피트 다이얼">
+<rect class="t-bg" width="400" height="250"/><line x1="20" y1="180" x2="380" y2="180" class="t-shelf"/>
+<path d="M36 178 q-6 -40 20 -58 q10 -6 10 -18 v-36 h16 v36 q0 12 10 18 q26 18 20 58z" class="t-ink" fill="#c7774a"/><path d="M74 66 q30 -14 46 20 v60" class="t-ink" stroke-width="5" fill="none" stroke="#a9603a"/><rect x="112" y="126" width="16" height="52" class="t-ink" fill="#c7774a"/><ellipse cx="74" cy="160" rx="9" ry="9" class="t-ink" fill="none"/>
+<g transform="translate(150 118)"><path d="M0 8 q-6 26 0 52 h86 q6 -26 0 -52z" class="t-ink" fill="#a8763f"/><path d="M-3 22 q46 7 92 0 M-3 46 q46 7 92 0" class="t-ink" stroke-width="3"/><path d="M22 10 q-3 25 0 50 M43 11 v50 M64 10 q3 25 0 50" class="t-ink" opacity=".45"/><ellipse cx="43" cy="8" rx="43" ry="7" class="t-ink" fill="#b88552"/><rect x="38" y="-4" width="10" height="8" class="t-ink" fill="#6b4128"/><path d="M43 -8 q-6 -12 2 -22 M50 -10 q8 -12 0 -24" class="t-ink" stroke-dasharray="2 4" opacity=".7"/></g>
+<g transform="translate(320 128)"><circle r="34" class="t-ink" fill="#f4efe4"/><circle r="28" class="t-ink" fill="none" opacity=".4"/><path d="M-20 20 A28 28 0 1 1 20 20" fill="none" stroke="#c9b48a" stroke-width="6"/><path d="M0 0 L16 -18" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/><circle r="3.5" fill="#1a1a1a"/><text y="18" text-anchor="middle" class="t-small">PPM</text></g>
+<rect x="40" y="196" width="90" height="26" rx="13" class="t-pill"/><text x="85" y="214" class="t-lab" text-anchor="middle">증류 컷</text><rect x="150" y="196" width="90" height="26" rx="13" class="t-pill"/><text x="195" y="214" class="t-lab" text-anchor="middle">숙성 · 통</text><rect x="282" y="196" width="76" height="26" rx="13" class="t-pill"/><text x="320" y="214" class="t-lab" text-anchor="middle">피트</text>
+</svg></div>
       <div class="body">
         <p class="step"><b>03</b> 위스키 심화</p>
         <h2>위스키 애주가 편</h2>
